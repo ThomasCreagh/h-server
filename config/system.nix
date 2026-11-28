@@ -12,6 +12,9 @@
   system.autoUpgrade.enable = true;
   system.autoUpgrade.allowReboot = true;
 
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [ stdenv.cc.cc.lib zlib openssl ];
+
   # garbage collect
   nix.gc.automatic = true;
   nix.gc.dates = "weekly";
@@ -89,8 +92,6 @@
     ghostty.terminfo
     wakeonlan
   ];
-
-  programs.nix-ld.enable = true;
 
   services.openssh.enable = true;
   services.openssh.settings = {
