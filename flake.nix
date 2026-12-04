@@ -28,8 +28,6 @@
         ./config/terraria.nix
         ./config/vaultwarden.nix
         ./config/webdav.nix
-        ./config/mastodon.nix
-        ./config/nginx.nix
         agenix.nixosModules.default
       ];
     };
