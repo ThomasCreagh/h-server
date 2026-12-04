@@ -4,6 +4,12 @@
 let
   weatherDir = "/var/www/weather.thomascreagh.com";
 in {
+  users.users.cragweather = {
+    isSystemUser = true;
+    group = "cragweather";
+  };
+  users.groups.cragweather = {};
+
   systemd.services.cragweather = {
     description = "CragWeather Web Application";
 
@@ -25,7 +31,7 @@ in {
       Restart = "always";
       RestartSec = 5;
 
-      User = "tom";
+      User = "cragweather";
     };
   };
 }

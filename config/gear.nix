@@ -21,6 +21,12 @@ let
     (scipy.overridePythonAttrs (old: { doCheck = false; }))
   ]); 
 in {
+  users.users.gear = {
+    isSystemUser = true;
+    group = "gear";
+  };
+  users.groups.gear = {};
+
   # Systemd service for the FastAPI backend
   systemd.services.gear = {
     description = "Gear Renting API";
@@ -41,7 +47,7 @@ in {
       ExecStart = "${pythonEnv}/bin/uvicorn main:app --host 0.0.0.0 --port 8001";
       WorkingDirectory = "${gearDir}/backend";
       Restart = "always";
-      User = "tom";
+      User = "gear";
       StateDirectory = "gear";
     };
   };
@@ -53,12 +59,12 @@ in {
   };
   age.secrets.gear-secret-key = {
     file = ../secrets/gear-secret-key.age;
-    owner = "tom";
+    owner = "gear";
     mode = "0400";
   };
   age.secrets.gear-smtp-pass = {
     file = ../secrets/gear-smtp-pass.age;
-    owner = "tom";
+    owner = "gear";
     mode = "0400";
   };
 }
