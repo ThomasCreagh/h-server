@@ -7,7 +7,7 @@ let
     uvicorn
     sqlalchemy
     psycopg2
-    python-jose
+    pyjwt
     passlib
     bcrypt
     pydantic
