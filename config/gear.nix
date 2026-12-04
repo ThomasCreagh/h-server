@@ -2,7 +2,7 @@
 
 let
   gearDir = "/var/www/gear.thomascreagh.com";
-  pythonEnv = pkgs.python312.withPackages (ps: with ps; [
+  pythonEnv = pkgs.python3.withPackages (ps: with ps; [
     (fastapi.overridePythonAttrs (old: { doCheck = false; }))
     uvicorn
     sqlalchemy
