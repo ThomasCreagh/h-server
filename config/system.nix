@@ -100,6 +100,7 @@
   services.openssh.settings = {
     PermitRootLogin = "no";
     PasswordAuthentication = false;
+    KbdInteractiveAuthentication = false;
   };
   users.users.tom.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIENbTFvT06FmDkvIoYiBsI7nD5fvDIIGD+Zkug55k6Hu 1mn8wx5y@3rktz5yu0ubrq9b6.org"

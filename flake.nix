@@ -22,10 +22,11 @@
         ./config/hardware.nix
         ./config/immich.nix
         ./config/jellyfin.nix
-        ./config/monitor.nix
+        ./config/beszel.nix
+        ./config/minecraft.nix
         ./config/networking.nix
         ./config/radicale.nix
-        ./config/terraria.nix
+        # ./config/terraria.nix  # stopped for now, world kept in /var/lib/terraria
         ./config/vaultwarden.nix
         ./config/webdav.nix
         agenix.nixosModules.default
