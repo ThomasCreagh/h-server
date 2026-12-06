@@ -15,4 +15,11 @@
     file = ../secrets/beszel-hub.age;
     mode = "0400";
   };
+
+  # Local agent; the hub above reads it on localhost
+  services.beszel.agent = {
+    enable = true;
+    # hub's public key, so only that hub can read this agent
+    environment.KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBg83hOR8dYn3BgY/07mfKmbPicuYhQF5M2VMbYKPLeg";
+  };
 }
