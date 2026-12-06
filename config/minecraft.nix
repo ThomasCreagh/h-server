@@ -23,4 +23,16 @@
       untab = "cc2242da-2e01-4f9e-8769-fe7920800a33";
     };
   };
+
+  # Paper 26.x calls fchown while loading its data pack, which the module's
+  # "~@chown" filter kills (SIGSYS). Same filter otherwise; with no capabilities it
+  # can only chown files it already owns.
+  systemd.services.minecraft-server.serviceConfig.SystemCallFilter = lib.mkForce [
+    "@system-service"
+    "~@keyring"
+    "~@resources"
+    "~@setuid"
+    "~@privileged"
+    "@chown"
+  ];
 }
