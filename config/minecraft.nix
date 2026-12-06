@@ -36,6 +36,9 @@
     "~@privileged"
     "@chown"
   ];
+  # Refuse other blocked calls instead of killing the server. The bundled spark
+  # profiler tries perf_event_open ~25s after start and falls back when refused.
+  systemd.services.minecraft-server.serviceConfig.SystemCallErrorNumber = "EPERM";
 
   # `sudo mc`: live server log, and every line typed goes to the server console.
   # Ctrl+C or Ctrl+D leaves the console; the server keeps running.
