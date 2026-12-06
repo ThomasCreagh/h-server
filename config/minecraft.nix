@@ -21,6 +21,7 @@
     # username = "uuid"; only these players can join
     whitelist = {
       untab = "cc2242da-2e01-4f9e-8769-fe7920800a33";
+      _Mezix_ = "407353b6-f51d-4ceb-95eb-8eeddd4f246e";
     };
   };
 
@@ -34,5 +35,21 @@
     "~@setuid"
     "~@privileged"
     "@chown"
+  ];
+
+  # `sudo mc`: live server log, and every line typed goes to the server console.
+  # Ctrl+C or Ctrl+D leaves the console; the server keeps running.
+  environment.systemPackages = [
+    (pkgs.writeShellScriptBin "mc" ''
+      if [ ! -w /run/minecraft-server.stdin ]; then
+        echo "run it with sudo: sudo mc" >&2
+        exit 1
+      fi
+      journalctl -fu minecraft-server -n 30 -o cat &
+      trap 'kill $!' EXIT
+      while read -r line; do
+        echo "$line" > /run/minecraft-server.stdin
+      done
+    '')
   ];
 }
