@@ -19,6 +19,8 @@
       simulation-distance = 8;
     };
     # username = "uuid"; only these players can join
-    whitelist = { };
+    whitelist = {
+      untab = "cc2242da-2e01-4f9e-8769-fe7920800a33";
+    };
   };
 }
