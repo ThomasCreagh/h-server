@@ -8,4 +8,5 @@ in {
   "secrets/gear-secret-key.age".publicKeys = [ hServer ];
   "secrets/webdav.age".publicKeys = [ hServer ];
   "secrets/beszel-hub.age".publicKeys = [ hServer ];
+  "secrets/opencloud.age".publicKeys = [ hServer ];
 }

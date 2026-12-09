@@ -24,6 +24,7 @@
         ./config/jellyfin.nix
         ./config/beszel.nix
         ./config/minecraft.nix
+        ./config/opencloud.nix
         ./config/networking.nix
         ./config/radicale.nix
         # ./config/terraria.nix  # stopped for now, world kept in /var/lib/terraria
