@@ -13,4 +13,6 @@ in {
   "secrets/beszel-hub.age".publicKeys = all;
   "secrets/opencloud.age".publicKeys = all;
   "secrets/cragweather-env.age".publicKeys = all;
+  "secrets/borg-ssh.age".publicKeys = all;
+  "secrets/borg-pass.age".publicKeys = all;
 }
