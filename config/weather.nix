@@ -1,5 +1,5 @@
 
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
   weatherDir = "/var/www/weather.thomascreagh.com";
@@ -26,7 +26,8 @@ in {
       ExecStart = "${pkgs.nodejs_22}/bin/node ${weatherDir}/server.js";
       WorkingDirectory = weatherDir;
 
-      EnvironmentFile = "/var/lib/cragweather/.env";
+      # read by systemd as root before dropping to the cragweather user
+      EnvironmentFile = config.age.secrets.cragweather-env.path;
 
       Restart = "always";
       RestartSec = 5;
@@ -34,5 +35,10 @@ in {
       User = "cragweather";
     };
   };
-}
 
+  # was /var/lib/cragweather/.env (not backed up); that file can be deleted once this is live
+  age.secrets.cragweather-env = {
+    file = ../secrets/cragweather-env.age;
+    mode = "0400";
+  };
+}
