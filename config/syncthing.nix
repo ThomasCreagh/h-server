@@ -3,6 +3,8 @@
 let
   # device IDs from each device's Syncthing (phone app: ⋮ → Show device ID; laptop: Actions → Show ID)
   devices = {
+    laptop = "ZJNZX3C-IVOI3UR-T6KNCVI-OHSE33Z-PAF6UCN-EM24RG4-HBIM5LA-YBOCPAW";
+    phone = "4DZXKWT-IUNYL5D-N5DWCV3-TMZLBVY-N6WBXQ4-DXIFACW-DMMY5BY-5GUJTAX";
   };
 in {
   # Obsidian notes, synced phone <-> h-server <-> laptop. h-server is the always-on hub.
